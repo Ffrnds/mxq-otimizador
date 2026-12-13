@@ -60,21 +60,22 @@ jobs:
       - name: Empacotar
         run: scripts\empacotar.ps1
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: MXQ-Otimizador
           path: |
             out/MXQ-Otimizador-v*.zip
             out/MXQ-Otimizador-v*.zip.sha256
 
-      - name: Conferir chave antes de publicar
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          if ($env:LAUNCHER_CHAVE_OFICIAL -ne '1') { throw "Release precisa dos segredos LAUNCHER_KEYSTORE_B64 e LAUNCHER_KEYSTORE_PASS." }
+      # Sem a chave oficial o zip NAO e publicado (o Launcher nao atualizaria nas caixas).
+      # Nesse caso a Release pode ser criada a mao com o zip de scripts\empacotar.ps1.
+      - name: Aviso (sem chave oficial, Release nao publicada)
+        if: startsWith(github.ref, 'refs/tags/v') && env.LAUNCHER_CHAVE_OFICIAL != '1'
+        run: Write-Output "::warning::Segredos LAUNCHER_KEYSTORE_B64/LAUNCHER_KEYSTORE_PASS ausentes - zip nao publicado na Release."
 
       - name: Criar Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v') && env.LAUNCHER_CHAVE_OFICIAL == '1'
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             out/MXQ-Otimizador-v*.zip
