@@ -49,3 +49,4 @@ $fontes = Get-ChildItem (Join-Path $raiz 'src') -Filter *.cs | ForEach-Object { 
     $fontes
 if ($LASTEXITCODE -ne 0) { throw "Falha na compilacao ($LASTEXITCODE)" }
 Write-Output "OK: $Saida\MXQ-Otimizador.exe"
+exit 0

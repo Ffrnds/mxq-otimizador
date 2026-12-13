@@ -21,3 +21,4 @@ $sha = (Get-FileHash $zip -Algorithm SHA256).Hash
 Set-Content -Path "$zip.sha256" -Value "$sha  $(Split-Path -Leaf $zip)" -Encoding ASCII
 Write-Output "OK: $zip"
 Write-Output "SHA256: $sha"
+exit 0

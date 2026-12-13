@@ -60,3 +60,4 @@ if ($Forcar -or -not (Test-Path $ap)) { Baixar $APACHE_URL $ap }
 Remove-Item $tmp -Recurse -Force
 Write-Output "OK: dependencias em $deps"
 
+exit 0
