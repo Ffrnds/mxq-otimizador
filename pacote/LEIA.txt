@@ -1,0 +1,136 @@
+===========================================================
+  MXQ OTIMIZADOR  -  limpa e otimiza TV box Android (MXQ e similares)
+===========================================================
+
+O QUE É
+  Um programa para Windows que conecta na TV box pela rede (ADB) e faz a
+  limpeza: remove malware, reduz o que roda em segundo plano, instala uma
+  tela inicial leve e uma limpeza automática. Também ajusta a imagem
+  cortada nas bordas da TV.
+
+  O programa roda no PC. A caixa só precisa estar na mesma rede.
+
+NÃO PRECISA INSTALAR NADA
+  Abra o MXQ-Otimizador.exe. O adb já vem junto nesta pasta.
+  Mantenha TODOS os arquivos desta pasta juntos (não copie só o .exe).
+
+-----------------------------------------------------------
+COMO USAR
+-----------------------------------------------------------
+1) Ligue a caixa na MESMA rede do PC (cabo ou Wi-Fi).
+
+2) Na caixa, libere a conexão (precisa repetir sempre que ela reiniciar):
+     - Instale o app "Terminal Emulator". O APK vem junto, em
+       recursos\TerminalEmulator.apk (versão oficial do F-Droid):
+       copie para um pendrive, ligue na caixa e abra pelo gerenciador
+       de arquivos. O tutorial do programa tem um botão que copia o
+       APK direto para o pendrive.
+     - Abra e digite, uma linha por vez:
+           su
+           setprop service.adb.tcp.port 5555
+           stop adbd
+           start adbd
+     - Aceite a janela do SuperSU, se aparecer. Depois do su a linha
+       deve terminar em # (se der erro, a caixa não tem root).
+   Se esquecer, o programa mostra esse passo a passo quando não conseguir
+   conectar, com um botão para copiar os comandos.
+
+3) No programa:
+     1  Conexão:    "Procurar na rede" e depois "Conectar".
+                    Verde = conectado. Também mostra a RAM, o disco, a
+                    temperatura e avisa quando a caixa mente a versão do
+                    Android ou a quantidade de memória.
+     2  Aplicativos: "Verificar aparelho" lista e explica cada app
+                    (coluna "O que é / por quê"):
+                    VERMELHO  malware conhecido (já vem para remover)
+                    LARANJA   suspeito: disfarçado de sistema, otimizador,
+                              loja paralela etc. (já vem para remover)
+                    AMARELO   app comum (você decide)
+                    Caixa MARCADA = manter. DESMARQUE o que quiser remover.
+                    "Seleção recomendada" = remove malware e suspeitos.
+                    "Remover todos (zerar)" = deixa a caixa só com o
+                    Android e a nossa tela inicial.
+                    A lista só mostra apps instalados: nenhum deles quebra
+                    o Android. As partes vitais nem aparecem.
+                    A tela inicial atual só sai se o Launcher Leve entrar.
+     3  Opções:     backup antes, reduzir animações, launcher leve,
+                    limpeza automática, desativar apps de sistema inúteis.
+                    Passe o mouse em cada opção para ver o que ela faz.
+     4  Executar:   mostra tudo que vai ser feito e pede confirmação.
+
+4) Ao terminar, REINICIE a caixa (tire da tomada ~10 s).
+   Isso fecha o acesso pela rede, que fica aberto enquanto ela não reinicia.
+
+-----------------------------------------------------------
+SEGURANÇA (o que o programa NUNCA faz)
+-----------------------------------------------------------
+- Nunca remove o sistema Android, as Configurações, a interface do
+  sistema, a Play Store/Google, o SuperSU nem o próprio Launcher Leve,
+  mesmo que algo dê errado na leitura da caixa.
+- Se a caixa estiver sem o Terminal, o programa oferece instalá-lo
+  pela rede, para você conseguir conectar de novo depois de reiniciar.
+- UniTV e Terminal podem ser removidos se você desmarcar. Sem o Terminal,
+  para usar o programa de novo após reiniciar, reinstale-o (pendrive).
+- Nunca deixa a caixa sem tela inicial: o launcher antigo só é desativado
+  depois que o Launcher Leve foi instalado e assumiu a tela inicial.
+- Se a conexão cair no meio, ele para na hora e avisa.
+- Depois de remover, espera 20 s e confere se algum app voltou sozinho
+  (sinal de instalador escondido) e remove de novo.
+
+-----------------------------------------------------------
+BACKUP E REGISTROS
+-----------------------------------------------------------
+- backups\mxq_DATA_HORA\   APKs e dados dos apps removidos (e do UniTV).
+  Botão "Abrir pasta de backups" no programa.
+- registros\               tudo o que o programa fez, com horário.
+Se esta pasta não puder ser gravada, ele usa Documentos\MXQ-Otimizador.
+
+-----------------------------------------------------------
+IMAGEM CORTADA NAS BORDAS DA TV
+-----------------------------------------------------------
+Com a caixa conectada, clique em "Ajustar imagem na TV" e aumente as
+margens olhando para a TV, até ver as quatro bordas inteiras (3% costuma
+resolver). Aplica na hora e fica salvo depois de reiniciar.
+"Sem margens (original)" desfaz.
+O ajuste é feito na caixa e serve para qualquer TV ou monitor.
+Alternativa pela TV (use só uma das duas): no menu Imagem > Formato,
+a opção que mostra a imagem inteira. O nome muda com a marca:
+  Samsung "Ajustar à tela"/"Screen Fit"   LG "Just Scan"
+  Sony "Exibição completa"/"Full Pixel"   Philips "Sem escala"/"Unscaled"
+  TCL, Semp, AOC e outras "Ponto a ponto"/"Dot by Dot"
+Funciona até o Android 10 (o Android 11 removeu esse ajuste).
+
+-----------------------------------------------------------
+CONTROLE DA TV MEXENDO NA CAIXA (ex.: volume avança o vídeo)
+-----------------------------------------------------------
+Com a caixa conectada, clique em "Corrigir controle da TV":
+  - Escolha a marca da TV.
+  1 Infravermelho: clique em "Detectar pelo controle" e aperte VOLUME +
+    no controle DA TV, apontado para a caixa. O programa descobre qual
+    mapa da caixa reage ao controle da TV e desativa só esse (fica
+    guardado como .bak). Para LG, também há "Usar mapa conhecido".
+    Depois ele pede para testar os DOIS controles; se o da caixa parar,
+    clique "Não" e ele desfaz na hora. "Desfazer" volta todos os mapas.
+  2 HDMI-CEC: se continuar, desligue o CEC na TV (o nome muda por marca:
+    SimpLink, Anynet+, Bravia Sync, EasyLink, T-Link...) ou pelo botão
+    "Desligar CEC na caixa".
+Mexer nos mapas precisa de root; desligar o CEC não.
+
+-----------------------------------------------------------
+LIMITES
+-----------------------------------------------------------
+- Só funciona em caixas com ROOT (a maioria das MXQ modificadas tem).
+- A lista de malware foi montada a partir de uma MXQ real. Em outra caixa
+  pode haver nomes novos: por isso os desconhecidos aparecem para VOCÊ
+  decidir, em vez de serem apagados sozinhos.
+- Tudo é reversível: apps removidos podem ser reinstalados do backup;
+  apps de sistema desativados voltam com "pm enable <pacote>".
+- O antivírus pode estranhar o .exe por não ter assinatura digital.
+
+-----------------------------------------------------------
+TESTE DO PROGRAMA (opcional)
+-----------------------------------------------------------
+Para conferir se o programa e a caixa estão ok, SEM alterar nada:
+    MXQ-Otimizador.exe --autoteste 192.168.0.X
+O resultado vai para autoteste.txt nesta pasta.
+===========================================================

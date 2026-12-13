@@ -1,0 +1,28 @@
+# ---- gerados pelo build ----
+out/
+deps/
+android/launcher-leve/build/
+android/launcher-leve/out/
+*.apk
+*.idsig
+*.exe
+*.dll
+*.zip
+
+# ---- SEGREDO: chave que assina o Launcher Leve (nunca publicar) ----
+*.jks
+*.keystore
+
+# ---- dados de uso (podem ter IPs e apps das caixas) ----
+registros/
+backups/
+ultimo_ip.txt
+autoteste.txt
+
+# ---- sistema / editores ----
+Thumbs.db
+desktop.ini
+.vs/
+.vscode/
+*.suo
+*.user

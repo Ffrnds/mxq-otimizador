@@ -1,0 +1,147 @@
+# =====================================================================
+#  Regras do MXQ Otimizador
+# =====================================================================
+#  Este arquivo diz ao programa o que é malware, o que é suspeito e o que
+#  é app comum. Ele vai junto do .exe: edite e abra o programa de novo,
+#  sem precisar recompilar. (Se o arquivo sumir, o programa usa a cópia
+#  embutida no .exe.)
+#
+#  Formato: uma entrada por linha, campos separados por " | ".
+#  Linhas que começam com # são comentários.
+#  Nomes de pacote: só letras, números, ponto e _ (ex.: com.exemplo.app).
+#
+#  Por segurança, partes vitais do Android (sistema, Configurações, Play
+#  Store, SuperSU...) NUNCA são removidas, mesmo que apareçam aqui: essa
+#  trava fica no código.
+#
+#  Achou um malware novo? Abra uma issue ou um pull request no GitHub
+#  com o nome do pacote e como ele se comporta.
+# =====================================================================
+
+
+[malware]
+# pacote | nome mostrado
+# Sai por padrão. Encontrados em MXQ infectadas: instalam apps escondidos,
+# viram proxy, mostram anúncios.
+com.android.netservice | netservice (instalador oculto)
+com.android.domain | domain (oculto)
+com.android.syshub | syshub (oculto)
+com.androidsub.processes | processes (oculto)
+com.lssa.service | lssa.service (oculto)
+com.soft.backup | soft.backup (oculto)
+com.core.rss | core.rss (oculto)
+com.hopper.rsshub | rsshub (oculto)
+com.hopper.rsshub.stb | rsshub.stb (oculto)
+com.systemguard.android | systemguard (oculto)
+com.android.assistant.setting.iknew | iknew (oculto)
+
+
+[instaladores]
+# Malware que reinstala os outros: é neutralizado ANTES de todos.
+com.android.netservice
+
+
+[suspeitos]
+# pacote | explicação
+# Sai por padrão, mas o usuário pode manter.
+com.factorytools.factorystability | Ferramenta de teste de fábrica. Não serve para o uso normal.
+com.simple.appstore.flymarket | Loja de apps alternativa: pode instalar apps por conta própria.
+com.preference.manager | Nome genérico, sem função visível para o usuário.
+com.assisttools | Ferramenta genérica pré-instalada, sem função visível para o usuário.
+com.clip.vault | "Cofre" de nome genérico, sem uso claro numa TV box.
+
+
+[apps]
+# pacote | explicação
+# Apps comuns conhecidos: ficam por padrão, o usuário decide.
+com.unitvnet.tvod | UniTV: app de canais e filmes (IPTV).
+jackpal.androidterm | Terminal: usado para liberar a conexão com o PC depois de reiniciar. Sem ele, para usar este programa de novo é preciso reinstalá-lo.
+com.ionitech.airscreen | AirScreen: espelha a tela do celular na TV.
+com.android.chrome | Google Chrome (navegador). Funciona, mas é pesado para a caixa.
+com.youku.intl.tv | Youku: app de vídeos (streaming chinês).
+com.magina.desktop | Tela inicial / área de trabalho de fábrica.
+com.longtv.mxqlauncher | Tela inicial de fábrica (LongTV).
+com.longtv.os | App da LongTV pré-instalado (loja/sistema de IPTV da fabricante).
+com.longtv.tv | LongTV: app de canais (IPTV) pré-instalado.
+com.longtv | LongTV: app de canais (IPTV) pré-instalado.
+
+
+[nomes]
+# pacote | nome amigável mostrado na lista
+com.unitvnet.tvod | UniTV
+jackpal.androidterm | Terminal Emulator
+com.yyt.zapptv | Zapp TV
+com.mm.droid.livetv.otvstb | Live TV (OTV)
+com.longtv | Long TV
+com.hd.mixo.fogo | Mixo Fogo
+com.assisttools | Assist Tools
+
+
+[sistema_inutil]
+# Apps de SISTEMA que a opção "Desativar apps de sistema inúteis" desliga
+# (desativar, não apagar: volta com "pm enable <pacote>").
+com.softwinner.dragonbox
+com.allwinnertech.dragonsn
+com.softwinner.agingdragonbox
+com.factorytools.factorystability
+jp.co.omronsoft.openwnn
+com.svox.pico
+com.android.hotwordenrollment
+com.android.gallery3d
+com.android.music
+com.android.printservice.recommendation
+org.chromium.webview_shell
+com.rk_itvui.allapp
+
+
+[palavras_suspeitas]
+# Trechos de nome de pacote que tornam um app desconhecido "suspeito".
+optimizer
+cleaner
+booster
+rewards
+earn.
+.earn
+speedup
+junk
+
+
+[pistas_iptv]
+# Trechos de nome que indicam app de canais/filmes (vira "app comum").
+iptv
+livetv
+youcine
+flix
+tvplayer
+stvplayer
+zapptv
+mixo
+unitv
+duna
+otv
+p2p
+smarters
+xtream
+
+
+[excecoes_android]
+# Apps legítimos que usam "com.android." mesmo instalados pelo usuário
+# (os demais com esse nome, instalados por fora, viram suspeitos).
+com.android.chrome
+com.android.vending
+
+
+[marcas_tv]
+# marca | nome do HDMI-CEC no menu da TV | endereço infravermelho confirmado (vazio = detectar) | observação
+LG | SimpLink (HDMI-CEC) | fb04 | Confirmado numa MXQ real.
+Samsung | Anynet+ (HDMI-CEC) |  | O controle Samsung usa protocolo próprio; se a caixa reagir a ele, a detecção encontra.
+Sony | Bravia Sync (Controle por HDMI) |  | O controle Sony raramente conflita por infravermelho; o mais comum é o HDMI-CEC.
+Philips | EasyLink (HDMI-CEC) |  |
+TCL / Semp TCL | T-Link (HDMI-CEC) |  |
+Toshiba / Semp Toshiba | CE-Link / Regza Link (HDMI-CEC) |  |
+Panasonic | Viera Link (HDMI-CEC) |  |
+Philco / Britânia | HDMI-CEC |  |
+AOC | HDMI-CEC / EasyLink |  |
+Hisense | HDMI-CEC |  |
+Sharp | Aquos Link (HDMI-CEC) |  |
+Outra marca | HDMI-CEC (às vezes "Controle HDMI") |  |

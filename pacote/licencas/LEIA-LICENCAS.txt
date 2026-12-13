@@ -1,0 +1,20 @@
+LICENÇAS DOS COMPONENTES DESTE PACOTE
+=====================================
+
+MXQ-Otimizador.exe, regras.txt, recursos\LauncherLeve.apk, recursos\limpeza.sh
+    Licença MIT - veja LICENSE.txt
+
+adb.exe, AdbWinApi.dll, AdbWinUsbApi.dll
+    Android SDK Platform-Tools, (c) Google LLC / Android Open Source Project.
+    Distribuídos sem modificação. Avisos e licenças: adb-NOTICE.txt
+    Origem: https://developer.android.com/tools/releases/platform-tools
+
+recursos\TerminalEmulator.apk
+    Android Terminal Emulator, (c) Jack Palevich e contribuidores.
+    Licença Apache 2.0 - veja terminal-apache-2.0.txt
+    Código-fonte: https://github.com/jackpal/Android-Terminal-Emulator
+    APK distribuído sem modificação, como publicado (e assinado) pelo F-Droid:
+    https://f-droid.org/packages/jackpal.androidterm/
+
+"MXQ" é usado apenas para descrever o tipo de aparelho compatível. Este
+projeto não tem ligação com nenhum fabricante.
